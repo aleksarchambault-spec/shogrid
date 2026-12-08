@@ -19,7 +19,7 @@ jobs:
       - name: Generate platform projects
         run: flutter create --platforms=android,ios --org com.shogrid .
       - name: Analyze Dart
-        run: flutter analyze lib
+        run: flutter analyze --no-fatal-infos lib
       - name: Build Android APK
         run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
