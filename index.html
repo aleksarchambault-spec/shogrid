@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shōgrid, un duel tactique à deux sur Pocket Arcade.">
+<title>Pocket Arcade | Shōgrid</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182720;color:#f5f0df;font:1rem/1.5 system-ui,sans-serif}header,main{width:min(68rem,calc(100% - 2rem));margin:auto}header{padding:1.2rem 0;border-bottom:1px solid #64766a;color:#d3e5c2;font-weight:750}main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.25rem,5vw,4rem);padding:2rem 0}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(3rem,8vw,6rem);line-height:1;margin:0 0 .8rem}h2{margin:.5rem 0}p{margin:.6rem 0}button,summary{font:inherit;cursor:pointer}button{border:1px solid #879487;border-radius:.45rem;background:#293b31;color:inherit;min-height:44px;padding:.4rem .75rem}button:disabled{opacity:.65;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #edce77;outline-offset:2px}.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem;padding:.5rem;background:#0d1913;border-radius:.7rem}.square{aspect-ratio:1;min-height:0;padding:0;display:grid;place-content:center;justify-items:center;background:#31443a;font-size:clamp(1rem,4vw,1.8rem);line-height:1.1}.square.alt{background:#23372c}.square small{font-size:clamp(.72rem,2vw,.9rem);font-weight:700}.ivory{color:#fff1c8}.verm{color:#ffad99}.square.target{box-shadow:inset 0 0 0 3px #a6cc9a}.square.selected,.card.active{box-shadow:inset 0 0 0 3px #edce77}.bar{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:.65rem}.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr));gap:.5rem;margin:.8rem 0}.card{position:relative;aspect-ratio:1;width:100%;min-width:0;min-height:0;padding:1.4rem .3rem .45rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;text-align:center;line-height:1.15}.card strong{font-size:.875rem}.card-cost{position:absolute;top:.32rem;right:.38rem;font-size:.875rem;color:#f5f0df}.card-icon{color:var(--card-ink);font:700 clamp(1.8rem,5vw,2.65rem)/1 Georgia,serif}.card-strike{--card-ink:#ffad99;background:#452d29}.card-wind{--card-ink:#abdfec;background:#243d43}.card-clarity{--card-ink:#f1db93;background:#403b29}.status{min-height:3rem;margin:.65rem 0}.actions{display:flex;flex-wrap:wrap;gap:.5rem}details{margin-top:1rem}summary{min-height:44px;display:list-item;padding:.5rem 0}@media(max-width:760px){main{grid-template-columns:1fr}.status{min-height:0}}
+.piece-token{display:grid;justify-items:center;pointer-events:none}.square.sliding{position:relative;z-index:1;overflow:visible}</style>
+<meta name="theme-color" content="#182720">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+<body>
+<header>Pocket Arcade</header>
+<main>
+<section aria-label="Plateau de Shōgrid">
+<h1>Shōgrid</h1>
+<div class="bar"><strong id="turn"></strong><span id="ki"></span></div>
+<div class="board" id="board" role="group" aria-label="Plateau de six cases par six"></div>
+<p id="status" class="status" role="status"></p>
+</section>
+<section aria-label="Cartes et règles">
+<h2>Votre main</h2>
+<div id="hand" class="hand"></div>
+<div class="actions"><button id="pass">Passer le tour</button><button id="reset">Nouvelle partie</button></div>
+<details><summary>Effets des cartes</summary>
+<ul><li><strong>Frappe éclair</strong> · Capturez une pièce ennemie adjacente.</li><li><strong>Souffle du vent</strong> · Déplacez une pièce d’une case dans toute direction.</li><li><strong>Esprit clair</strong> · Piochez jusqu’à deux cartes et gagnez 1 Ki.</li></ul>
+</details>
+<details open><summary>Règles du duel</summary>
+<p>Deux joueurs se partagent le même écran. Capturez le Shogun adverse pour gagner. Sélectionnez une pièce, puis une case marquée.</p>
+<ul><li>Shogun · 1 case dans toute direction.</li><li>Samurai · 1 case à l’horizontale ou à la verticale.</li><li>Ninja · 1 case en diagonale.</li><li>Archer · exactement 2 cases en ligne droite ou en diagonale, sans sauter d’obstacle.</li></ul>
+<p>Jouez des cartes avant de déplacer une pièce. Le déplacement termine votre tour. Votre Ki remonte à 3 au début de votre prochain tour.</p>
+</details>
+</section>
+</main>
+<script src="ShogridGame.js" defer></script>
+<script src="ShogridView.js" defer></script>
+<script src="./install.js" defer></script></body>
+</html>
+
+
